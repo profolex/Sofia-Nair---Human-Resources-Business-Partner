@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sofia Nair | Human Resources Business Partner</title>
+  <meta name="description" content="Fictional portfolio website for Sofia Nair, Human Resources Business Partner." />
+  <style>
+    :root {
+      --sage: #8ea58b;
+      --sage-dark: #4e6b55;
+      --sage-soft: #eaf1e8;
+      --blush: #e9b9aa;
+      --blush-soft: #fff0eb;
+      --cream: #fffaf3;
+      --warm: #f6efe5;
+      --charcoal: #28312b;
+      --muted: #69736d;
+      --white: #ffffff;
+      --line: rgba(78, 107, 85, 0.16);
+      --shadow: 0 24px 70px rgba(56, 70, 60, 0.12);
+      --shadow-soft: 0 14px 38px rgba(56, 70, 60, 0.09);
+      --radius-xl: 34px;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(233, 185, 170, 0.28), transparent 28%),
+        radial-gradient(circle at 95% 10%, rgba(142, 165, 139, 0.25), transparent 26%),
+        linear-gradient(180deg, var(--cream), #fffdf9 42%, #f7f1e9);
+      color: var(--charcoal);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(20px);
+      background: rgba(255, 250, 243, 0.82);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 850;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: linear-gradient(135deg, var(--sage-dark), var(--sage), var(--blush));
+      box-shadow: 0 12px 24px rgba(78, 107, 85, 0.2);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.94rem;
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-block: 8px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 2px;
+      width: 0;
+      height: 2px;
+      border-radius: 99px;
+      background: var(--sage-dark);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .btn {
+      border: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--sage-dark), var(--sage));
+      box-shadow: 0 16px 32px rgba(78, 107, 85, 0.24);
+    }
+
+    .btn-secondary {
+      color: var(--sage-dark);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(78, 107, 85, 0.18);
+      box-shadow: 0 12px 28px rgba(78, 107, 85, 0.08);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 22px 42px rgba(78, 107, 85, 0.22);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--charcoal);
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      font-size: 1.35rem;
+      cursor: pointer;
+    }
+
+    .hero {
+      padding: 86px 0 74px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-weight: 850;
+      color: var(--sage-dark);
+      background: rgba(142, 165, 139, 0.14);
+      padding: 9px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(142, 165, 139, 0.16);
+      margin-bottom: 22px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--blush);
+      box-shadow: 0 0 0 6px rgba(233, 185, 170, 0.18);
+    }
+
+    h1 {
+      font-size: clamp(3rem, 7vw, 6.6rem);
+      line-height: 0.92;
+      letter-spacing: -0.08em;
+      margin-bottom: 22px;
+    }
+
+    .role {
+      color: var(--sage-dark);
+      font-size: clamp(1.22rem, 2.3vw, 1.8rem);
+      font-weight: 850;
+      margin-bottom: 8px;
+      letter-spacing: -0.035em;
+    }
+
+    .location {
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .tagline {
+      font-size: clamp(1.08rem, 2vw, 1.35rem);
+      color: #526058;
+      max-width: 650px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .stat-card {
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 1.72rem;
+      line-height: 1;
+      color: var(--sage-dark);
+      letter-spacing: -0.055em;
+      margin-bottom: 8px;
+    }
+
+    .stat-card span {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    .portrait-card {
+      position: relative;
+      min-height: 610px;
+      border-radius: var(--radius-xl);
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(255, 240, 235, 0.86)),
+        radial-gradient(circle at 25% 15%, rgba(233, 185, 170, 0.5), transparent 32%),
+        radial-gradient(circle at 80% 85%, rgba(142, 165, 139, 0.38), transparent 32%);
+      border: 1px solid rgba(78, 107, 85, 0.14);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .portrait-card::before,
+    .portrait-card::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(1px);
+      z-index: -1;
+    }
+
+    .portrait-card::before {
+      width: 260px;
+      height: 260px;
+      right: -70px;
+      top: 40px;
+      background: rgba(142, 165, 139, 0.23);
+    }
+
+    .portrait-card::after {
+      width: 220px;
+      height: 220px;
+      left: -70px;
+      bottom: 40px;
+      background: rgba(233, 185, 170, 0.25);
+    }
+
+    .illustration {
+      position: absolute;
+      inset: 28px;
+      display: grid;
+      place-items: center;
+    }
+
+    .portrait-frame {
+      position: relative;
+      width: min(350px, 82%);
+      aspect-ratio: 0.74;
+      border-radius: 190px 190px 70px 70px;
+      background: linear-gradient(180deg, #f4c8bb, #f7e1d8 58%, #8ea58b 59%);
+      box-shadow: 0 28px 70px rgba(78, 107, 85, 0.18);
+      overflow: hidden;
+      border: 10px solid rgba(255, 255, 255, 0.75);
+    }
+
+    .portrait-face {
+      position: absolute;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 135px;
+      height: 160px;
+      background: #b9795f;
+      border-radius: 70px 70px 64px 64px;
+      box-shadow: inset 0 -12px rgba(107, 65, 52, 0.16);
+    }
+
+    .portrait-hair {
+      position: absolute;
+      top: 46px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 168px;
+      height: 102px;
+      background: #2b231f;
+      border-radius: 92px 92px 44px 44px;
+    }
+
+    .portrait-hair::after {
+      content: "";
+      position: absolute;
+      width: 56px;
+      height: 92px;
+      right: -8px;
+      top: 42px;
+      background: #2b231f;
+      border-radius: 0 40px 60px 0;
+    }
+
+    .portrait-neck {
+      position: absolute;
+      top: 224px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 64px;
+      height: 52px;
+      background: #a76852;
+      border-radius: 0 0 24px 24px;
+    }
+
+    .portrait-blazer {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 270px;
+      height: 215px;
+      background: linear-gradient(135deg, #4e6b55, #7e9a7c);
+      border-radius: 120px 120px 0 0;
+    }
+
+    .portrait-blazer::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92px;
+      height: 130px;
+      background: #fff7ef;
+      clip-path: polygon(0 0, 100% 0, 70% 100%, 30% 100%);
+    }
+
+    .portrait-eye,
+    .portrait-eye.two {
+      position: absolute;
+      top: 132px;
+      width: 10px;
+      height: 10px;
+      background: #201b18;
+      border-radius: 50%;
+      z-index: 2;
+    }
+
+    .portrait-eye { left: calc(50% - 34px); }
+    .portrait-eye.two { left: calc(50% + 24px); }
+
+    .portrait-smile {
+      position: absolute;
+      top: 178px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 20px;
+      border-bottom: 4px solid rgba(41, 29, 24, 0.65);
+      border-radius: 0 0 40px 40px;
+      z-index: 2;
+    }
+
+    .floating-note {
+      position: absolute;
+      padding: 13px 15px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(78, 107, 85, 0.14);
+      box-shadow: 0 16px 38px rgba(78, 107, 85, 0.13);
+      color: var(--sage-dark);
+      font-size: 0.82rem;
+      font-weight: 850;
+      backdrop-filter: blur(10px);
+    }
+
+    .note-one { top: 78px; left: 34px; }
+    .note-two { right: 34px; top: 185px; }
+    .note-three { left: 48px; bottom: 72px; }
+    .note-four { right: 46px; bottom: 122px; }
+
+    .icon-bubble {
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      display: inline-grid;
+      place-items: center;
+      background: var(--blush-soft);
+      margin-right: 7px;
+    }
+
+    section {
+      padding: 78px 0;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: 36px;
+      align-items: end;
+      margin-bottom: 34px;
+    }
+
+    .label {
+      display: inline-flex;
+      color: var(--sage-dark);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: clamp(2.1rem, 4vw, 3.7rem);
+      line-height: 1;
+      letter-spacing: -0.065em;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    .panel {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .about-panel {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 28px;
+      padding: 36px;
+    }
+
+    .about-copy p + p {
+      margin-top: 18px;
+    }
+
+    .about-copy p {
+      color: #526058;
+      font-size: 1.04rem;
+    }
+
+    .strength-list {
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+
+    .strength-item {
+      padding: 15px 16px;
+      border-radius: 17px;
+      background: linear-gradient(135deg, rgba(142, 165, 139, 0.15), rgba(233, 185, 170, 0.12));
+      border: 1px solid rgba(78, 107, 85, 0.12);
+      font-weight: 800;
+      color: var(--sage-dark);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+    }
+
+    .skill-bars,
+    .chips-panel {
+      padding: 30px;
+    }
+
+    .skill-row {
+      margin-bottom: 20px;
+    }
+
+    .skill-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    .skill-top span:last-child {
+      color: var(--sage-dark);
+      font-size: 0.88rem;
+    }
+
+    .bar {
+      height: 11px;
+      border-radius: 999px;
+      background: rgba(78, 107, 85, 0.1);
+      overflow: hidden;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--sage-dark), var(--sage), var(--blush));
+      transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tool-cloud,
+    .chip-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tool,
+    .chip {
+      display: inline-flex;
+      padding: 10px 13px;
+      border-radius: 999px;
+      background: #fffdf8;
+      border: 1px solid rgba(78, 107, 85, 0.15);
+      color: #526058;
+      font-weight: 760;
+      font-size: 0.9rem;
+      transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .tool:hover,
+    .chip:hover {
+      transform: translateY(-3px);
+      color: var(--sage-dark);
+      background: var(--blush-soft);
+      box-shadow: 0 12px 25px rgba(78, 107, 85, 0.1);
+    }
+
+    .chips-panel h3,
+    .skill-bars h3 {
+      margin-bottom: 18px;
+      font-size: 1.18rem;
+      letter-spacing: -0.03em;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 20px;
+    }
+
+    .experience-card {
+      display: grid;
+      grid-template-columns: 0.34fr 0.66fr;
+      gap: 28px;
+      padding: 30px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .experience-card:hover,
+    .project-card:hover,
+    .quote-card:hover,
+    .cert-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .experience-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 7px;
+      background: linear-gradient(180deg, var(--sage), var(--blush));
+    }
+
+    .date {
+      color: var(--sage-dark);
+      font-weight: 900;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+    }
+
+    .experience-card h3 {
+      font-size: 1.35rem;
+      line-height: 1.2;
+      letter-spacing: -0.035em;
+      margin-bottom: 5px;
+    }
+
+    .company {
+      color: var(--muted);
+      font-weight: 750;
+      margin-bottom: 14px;
+    }
+
+    .experience-card ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .experience-card li {
+      position: relative;
+      color: #526058;
+      padding-left: 22px;
+    }
+
+    .experience-card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.68em;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--blush);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      padding: 28px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::after {
+      content: "";
+      position: absolute;
+      right: -55px;
+      top: -55px;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: rgba(233, 185, 170, 0.22);
+    }
+
+    .project-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(142, 165, 139, 0.18), rgba(233, 185, 170, 0.22));
+      margin-bottom: 18px;
+      color: var(--sage-dark);
+      font-weight: 900;
+    }
+
+    .project-card h3 {
+      font-size: 1.22rem;
+      letter-spacing: -0.035em;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tools {
+      font-size: 0.82rem;
+      color: var(--sage-dark);
+      font-weight: 850;
+      margin-bottom: 13px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .project-card p {
+      color: #526058;
+      position: relative;
+      z-index: 1;
+    }
+
+    .impact {
+      margin-top: 16px;
+      padding: 13px;
+      border-radius: 16px;
+      background: rgba(142, 165, 139, 0.13);
+      border: 1px solid rgba(78, 107, 85, 0.1);
+      font-weight: 750;
+      color: var(--sage-dark) !important;
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 22px;
+    }
+
+    .cert-card {
+      padding: 30px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .cert-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 17px;
+      letter-spacing: -0.04em;
+    }
+
+    .cert-card p,
+    .cert-card li {
+      color: #526058;
+      font-weight: 650;
+    }
+
+    .cert-card ul {
+      list-style: none;
+      display: grid;
+      gap: 13px;
+    }
+
+    .cert-card li {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--blush-soft);
+      border: 1px solid rgba(233, 185, 170, 0.24);
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-bottom: 22px;
+    }
+
+    .quote-card {
+      padding: 30px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .quote-card p {
+      font-size: 1.08rem;
+      color: #526058;
+      margin-bottom: 18px;
+    }
+
+    .quote-card strong {
+      color: var(--sage-dark);
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .highlight {
+      padding: 22px;
+      border-radius: 23px;
+      background: linear-gradient(135deg, rgba(142, 165, 139, 0.14), rgba(255, 240, 235, 0.88));
+      border: 1px solid rgba(78, 107, 85, 0.11);
+      font-weight: 850;
+      color: var(--sage-dark);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .contact-card,
+    .form-card {
+      padding: 32px;
+    }
+
+    .contact-card h3,
+    .form-card h3 {
+      font-size: 1.45rem;
+      letter-spacing: -0.04em;
+      margin-bottom: 18px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 13px;
+      margin-top: 22px;
+    }
+
+    .contact-list a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(142, 165, 139, 0.12);
+      border: 1px solid rgba(78, 107, 85, 0.12);
+      color: #526058;
+      font-weight: 750;
+      transition: transform 0.22s ease, background 0.22s ease;
+    }
+
+    .contact-list a:hover {
+      transform: translateX(5px);
+      background: var(--blush-soft);
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid rgba(78, 107, 85, 0.18);
+      background: rgba(255, 253, 248, 0.9);
+      color: var(--charcoal);
+      padding: 15px 16px;
+      border-radius: 17px;
+      font: inherit;
+      outline: none;
+      transition: box-shadow 0.2s ease, border 0.2s ease;
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: rgba(78, 107, 85, 0.5);
+      box-shadow: 0 0 0 5px rgba(142, 165, 139, 0.16);
+    }
+
+    .form-note {
+      font-size: 0.9rem;
+      color: var(--muted);
+      min-height: 22px;
+    }
+
+    footer {
+      padding: 34px 0 44px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-weight: 700;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .nav-links,
+      .nav-cta {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-grid;
+        place-items: center;
+      }
+
+      .nav.open .nav-links {
+        display: grid;
+        position: absolute;
+        left: 20px;
+        right: 20px;
+        top: 86px;
+        padding: 22px;
+        border-radius: 24px;
+        background: rgba(255, 250, 243, 0.98);
+        box-shadow: var(--shadow);
+        border: 1px solid var(--line);
+      }
+
+      .hero-grid,
+      .about-panel,
+      .skills-grid,
+      .experience-card,
+      .cert-grid,
+      .contact-grid,
+      .section-head {
+        grid-template-columns: 1fr;
+      }
+
+      .portrait-card {
+        min-height: 540px;
+      }
+
+      .projects-grid,
+      .highlights {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .container {
+        width: min(100% - 28px, var(--max));
+      }
+
+      .hero {
+        padding-top: 58px;
+      }
+
+      .stats,
+      .projects-grid,
+      .testimonial-grid,
+      .highlights,
+      .field-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-panel,
+      .skill-bars,
+      .chips-panel,
+      .experience-card,
+      .project-card,
+      .cert-card,
+      .quote-card,
+      .contact-card,
+      .form-card {
+        padding: 24px;
+      }
+
+      .portrait-card {
+        min-height: 470px;
+        border-radius: 26px;
+      }
+
+      .floating-note {
+        font-size: 0.72rem;
+        padding: 9px 10px;
+      }
+
+      .note-one { top: 44px; left: 18px; }
+      .note-two { right: 18px; top: 136px; }
+      .note-three { left: 18px; bottom: 48px; }
+      .note-four { right: 18px; bottom: 98px; }
+
+      .portrait-frame {
+        width: 270px;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Sofia Nair home">
+        <span class="brand-mark">SN</span>
+        <span>Sofia Nair</span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <a class="btn btn-primary nav-cta" href="data:text/plain;charset=utf-8,Sofia%20Nair%20-%20Human%20Resources%20Business%20Partner%0A%0AFictional%20demo%20resume%20placeholder." download="Sofia-Nair-Human-Resources-Business-Partner-Resume.txt">Download Resume</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <span class="eyebrow">People Operations Portfolio</span>
+          <h1>Sofia Nair</h1>
+          <p class="role">Human Resources Business Partner</p>
+          <p class="location">Pune, India</p>
+          <p class="tagline">Helping organizations build healthier teams, stronger managers, and better employee experiences.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">View Initiatives</a>
+            <a class="btn btn-secondary" href="data:text/plain;charset=utf-8,Sofia%20Nair%20-%20Human%20Resources%20Business%20Partner%0A%0AFictional%20demo%20resume%20placeholder." download="Sofia-Nair-Human-Resources-Business-Partner-Resume.txt">Download Resume</a>
+          </div>
+          <div class="stats" aria-label="Career quick stats">
+            <div class="stat-card"><strong>8+</strong><span>years in HR and people operations</span></div>
+            <div class="stat-card"><strong>11</strong><span>culture and performance programs launched</span></div>
+            <div class="stat-card"><strong>20%</strong><span>improvement in employee engagement scores</span></div>
+          </div>
+        </div>
+
+        <div class="portrait-card reveal" aria-label="Warm HR professional illustration">
+          <div class="illustration">
+            <div class="portrait-frame">
+              <div class="portrait-hair"></div>
+              <div class="portrait-face"></div>
+              <div class="portrait-eye"></div>
+              <div class="portrait-eye two"></div>
+              <div class="portrait-smile"></div>
+              <div class="portrait-neck"></div>
+              <div class="portrait-blazer"></div>
+            </div>
+          </div>
+          <div class="floating-note note-one"><span class="icon-bubble">🤝</span>Employee Relations</div>
+          <div class="floating-note note-two"><span class="icon-bubble">📊</span>Engagement Pulse</div>
+          <div class="floating-note note-three"><span class="icon-bubble">🌱</span>Culture Programs</div>
+          <div class="floating-note note-four"><span class="icon-bubble">💬</span>Manager Coaching</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="label">About</span>
+            <h2>People strategy with empathy and structure.</h2>
+          </div>
+          <p>Sofia works where employee experience, leadership support, and practical HR operations meet.</p>
+        </div>
+
+        <div class="panel about-panel reveal">
+          <div class="about-copy">
+            <p>Sofia Nair is an HR Business Partner who works at the intersection of people strategy, leadership support, and organizational effectiveness. She partners with managers and senior teams to improve team health, strengthen employee relations, and make policies feel practical and human.</p>
+            <p>Her experience includes performance management, onboarding, engagement programs, and manager coaching. Sofia is especially skilled at navigating sensitive conversations, improving process clarity, and designing employee experiences that support both compliance and care.</p>
+          </div>
+          <div class="strength-list" aria-label="Core strengths">
+            <div class="strength-item">Employee relations</div>
+            <div class="strength-item">Manager coaching</div>
+            <div class="strength-item">Performance process design</div>
+            <div class="strength-item">Engagement programs</div>
+            <div class="strength-item">Organizational communication</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="label">Skills</span>
+            <h2>Clear HR systems, better manager habits.</h2>
+          </div>
+          <p>A warm HRBP site still needs credibility. The skill layout uses calm progress accents instead of loud gimmicks.</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="panel skill-bars reveal">
+            <h3>Core Focus Areas</h3>
+            <div class="skill-row">
+              <div class="skill-top"><span>Employee Relations</span><span>94%</span></div>
+              <div class="bar"><span data-width="94%"></span></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-top"><span>Manager Coaching</span><span>91%</span></div>
+              <div class="bar"><span data-width="91%"></span></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-top"><span>Performance Process Design</span><span>88%</span></div>
+              <div class="bar"><span data-width="88%"></span></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-top"><span>Engagement Programs</span><span>90%</span></div>
+              <div class="bar"><span data-width="90%"></span></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-top"><span>Organizational Communication</span><span>89%</span></div>
+              <div class="bar"><span data-width="89%"></span></div>
+            </div>
+          </div>
+
+          <div class="panel chips-panel reveal">
+            <h3>Core Tools</h3>
+            <div class="tool-cloud" aria-label="HR tools">
+              <span class="tool">HRIS Platforms</span>
+              <span class="tool">Excel</span>
+              <span class="tool">Workforce Planning</span>
+              <span class="tool">Employee Engagement</span>
+              <span class="tool">Policy Development</span>
+              <span class="tool">Performance Management</span>
+              <span class="tool">Onboarding Design</span>
+              <span class="tool">Conflict Resolution</span>
+              <span class="tool">Reporting Dashboards</span>
+              <span class="tool">Training Coordination</span>
+            </div>
+            <h3 style="margin-top: 28px;">Strengths</h3>
+            <div class="chip-cloud" aria-label="Strength chips">
+              <span class="chip">People strategy</span>
+              <span class="chip">Change communication</span>
+              <span class="chip">Retention support</span>
+              <span class="chip">Leadership advising</span>
+              <span class="chip">Culture program design</span>
+              <span class="chip">HR analytics</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="label">Experience</span>
+            <h2>Hands-on people operations leadership.</h2>
+          </div>
+          <p>Experience is shown as practical outcomes, not generic HR buzzwords.</p>
+        </div>
+
+        <div class="timeline">
+          <article class="panel experience-card reveal">
+            <div class="date">Jan 2022 – Present</div>
+            <div>
+              <h3>HR Business Partner</h3>
+              <p class="company">Elevare Health Systems — Pune, India</p>
+              <ul>
+                <li>Partnered with department heads to improve team structure, onboarding, and manager effectiveness.</li>
+                <li>Introduced quarterly pulse checks and follow-up action plans, improving engagement scores by 20%.</li>
+                <li>Supported performance review calibration and helped standardize role expectations across departments.</li>
+                <li>Advised leaders on employee concerns, policy interpretation, and practical retention actions.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="panel experience-card reveal">
+            <div class="date">Apr 2018 – Dec 2021</div>
+            <div>
+              <h3>People Operations Lead</h3>
+              <p class="company">HarborStone Services — Mumbai, India</p>
+              <ul>
+                <li>Managed onboarding, employee records, and internal communication workflows for a multi-site workforce.</li>
+                <li>Helped roll out manager toolkits and training sessions focused on feedback and team communication.</li>
+                <li>Improved HR process clarity by simplifying documentation and update cycles.</li>
+                <li>Supported recruitment handoffs and new hire integration across several business functions.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="label">Projects</span>
+            <h2>Programs that made HR easier to use.</h2>
+          </div>
+          <p>These fictional initiatives are framed around manager enablement, retention, and onboarding clarity.</p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="panel project-card reveal">
+            <div class="project-icon">01</div>
+            <h3>Manager Toolkit Program</h3>
+            <p class="tools">Tools: Training Materials, HR Dashboards, Workshop Design</p>
+            <p>Created a practical manager resource program covering feedback, performance conversations, and team check-ins.</p>
+            <p class="impact">Impact: Increased manager confidence scores by 26% after rollout.</p>
+          </article>
+
+          <article class="panel project-card reveal">
+            <div class="project-icon">02</div>
+            <h3>Stay Interview Framework</h3>
+            <p class="tools">Tools: Surveys, Engagement Analytics, HRIS</p>
+            <p>Designed a structured stay interview process to identify retention risks before they escalated.</p>
+            <p class="impact">Impact: Helped reduce regrettable attrition in two business units by 15%.</p>
+          </article>
+
+          <article class="panel project-card reveal">
+            <div class="project-icon">03</div>
+            <h3>Onboarding Clarity Refresh</h3>
+            <p class="tools">Tools: Process Mapping, Communication Templates, Excel</p>
+            <p>Simplified the new hire onboarding experience through clearer schedules, documentation, and role-specific guidance.</p>
+            <p class="impact">Impact: Reduced first-month onboarding support requests by 34%.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="label">Education & Certifications</span>
+            <h2>Grounded in HR practice and people leadership.</h2>
+          </div>
+          <p>The section keeps the presentation simple and credible, which fits HR better than overdesigned noise.</p>
+        </div>
+
+        <div class="cert-grid">
+          <article class="panel cert-card reveal">
+            <h3>Education</h3>
+            <p>MBA in Human Resource Management — Symbiosis Institute of Management Studies</p>
+          </article>
+          <article class="panel cert-card reveal">
+            <h3>Certifications</h3>
+            <ul>
+              <li>SHRM-CP Preparation Certificate</li>
+              <li>Certified Talent Management Practitioner</li>
+              <li>Workplace Mediation and Conflict Resolution Certificate</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="label">Testimonials</span>
+            <h2>Trusted for calm, practical guidance.</h2>
+          </div>
+          <p>Fictional feedback designed to support a warm, credible HR Business Partner profile.</p>
+        </div>
+
+        <div class="testimonial-grid">
+          <article class="panel quote-card reveal">
+            <p>“Sofia combines empathy with structure in a way that makes people processes feel approachable.”</p>
+            <strong>— Department Head, fictional company</strong>
+          </article>
+          <article class="panel quote-card reveal">
+            <p>“She’s steady, thoughtful, and excellent at helping managers handle complex situations.”</p>
+            <strong>— HR Director, fictional company</strong>
+          </article>
+        </div>
+
+        <div class="highlights reveal">
+          <div class="highlight">Strong presence in employee relations and leadership support</div>
+          <div class="highlight">Skilled at translating policy into practical action</div>
+          <div class="highlight">Experienced in both process design and people-centered communication</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="label">Contact</span>
+            <h2>Start a people-first conversation.</h2>
+          </div>
+          <p>This contact form is frontend-only and shows a friendly success message without sending real data.</p>
+        </div>
+
+        <div class="contact-grid">
+          <aside class="panel contact-card reveal">
+            <h3>Contact Details</h3>
+            <p>Use these fictional demo links for the showcase profile.</p>
+            <div class="contact-list">
+              <a href="mailto:sofia.nair@fictionaldomain.com">✉️ sofia.nair@fictionaldomain.com</a>
+              <a href="https://linkedin.com/in/sofia-nair-demo" target="_blank" rel="noreferrer">🔗 linkedin.com/in/sofia-nair-demo</a>
+              <a href="https://sofianair.people/demo" target="_blank" rel="noreferrer">🌿 sofianair.people/demo</a>
+            </div>
+          </aside>
+
+          <div class="panel form-card reveal">
+            <h3>Connect With Sofia</h3>
+            <form id="contactForm">
+              <div class="field-grid">
+                <input type="text" name="name" placeholder="Full Name" required />
+                <input type="email" name="email" placeholder="Email Address" required />
+              </div>
+              <input type="text" name="company" placeholder="Company" />
+              <textarea name="message" placeholder="Message" required></textarea>
+              <button class="btn btn-primary" type="submit">Connect With Sofia</button>
+              <p class="form-note" id="formNote" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>© 2026 Sofia Nair</p>
+      <p>Fictional demo portfolio website for showcase purposes only</p>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const revealItems = document.querySelectorAll('.reveal');
+    const barFills = document.querySelectorAll('.bar span');
+    const form = document.getElementById('contactForm');
+    const formNote = document.getElementById('formNote');
+
+    menuToggle.addEventListener('click', () => {
+      nav.classList.toggle('open');
+      menuToggle.textContent = nav.classList.contains('open') ? '×' : '☰';
+    });
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        menuToggle.textContent = '☰';
+      });
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    revealItems.forEach(item => revealObserver.observe(item));
+
+    const skillsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          barFills.forEach(fill => {
+            fill.style.width = fill.dataset.width;
+          });
+          skillsObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.35 });
+
+    const skillsSection = document.getElementById('skills');
+    skillsObserver.observe(skillsSection);
+
+    const sections = document.querySelectorAll('section[id]');
+    const activeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+          });
+        }
+      });
+    }, { threshold: 0.42 });
+
+    sections.forEach(section => activeObserver.observe(section));
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      formNote.textContent = 'Thank you. This demo form is ready for frontend showcase use.';
+      form.reset();
+      setTimeout(() => {
+        formNote.textContent = '';
+      }, 4200);
+    });
+  </script>
+</body>
+</html>
